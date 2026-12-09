@@ -1,6 +1,6 @@
 ---
 name: rust-coding-style
-description: Rust style for a workspace with an Axum API crate and a SQLx database crate (`crates/api`, `crates/db`) - blank lines, order, comments, errors, secrets, SQL and how tests are laid out and named. Use when writing, editing or reviewing any `.rs` file or a `Cargo.toml`.
+description: Rust style for a workspace with an Axum API crate and a SQLx database crate (`crates/api`, `crates/db`) - blank lines, order, comments, errors, secrets, SQL and how tests are laid out and named. Use when writing, editing or reviewing a `.rs` file or a `Cargo.toml` in such a workspace.
 ---
 
 # Rust Coding Style
@@ -27,7 +27,7 @@ sqlx::query("INSERT INTO accounts (id, updated_at) VALUES ($1, now())")
 sqlx::query(
 ```
 
-This checks the first two, and should print nothing, except a line of SQL inside a string after one that ends in `;`:
+This checks most of the first two and should print nothing, except a line of SQL inside a string after one that ends in `;`. It misses a block that starts straight after another's closing `}`, so look for those by eye:
 
 ```bash
 git ls-files 'crates/*.rs' | xargs perl -ne '($in) = /^( *)/; $code = /^\s*[^\s})\]]/; print "$ARGV:$.: $_" if $code && ($ended || $wrapped > length $in) || $one && /^\s+(if|match|for|while|loop|return)\b/; $ended = /^\s+[.)}\]].*;$/; $one = /;$/; $wrapped = $one ? length $in : 0; if (eof) { close ARGV; $ended = $one = $wrapped = 0 }'
@@ -76,7 +76,7 @@ The version and features of a crate are in the root `Cargo.toml`, under `[worksp
 | What | Where |
 |---|---|
 | One module's own logic, private functions included | `mod tests { … }` under `#[cfg(test)]`, at the end of the file |
-| The same, once the file is over 200 lines | `mod tests;` there, and the tests in `<module>/tests.rs`. A `lib.rs` has them in `tests.rs` beside it |
+| The same, once the file is over 200 lines | `mod tests;` there, and the tests in `<module>/tests.rs`. A `lib.rs`, `main.rs` or `mod.rs` has them in `tests.rs` beside it |
 | A request and its answer | `crates/api/tests/<subject>.rs`, through the app's router and the real test database |
 | Part of one of those, once it's over 400 lines | `crates/api/tests/<subject>/<part>.rs`, named in the first with `#[path = "<subject>/<part>.rs"] mod <part>;` |
 | A helper that several of those files use | `crates/api/tests/<name>/mod.rs` |
