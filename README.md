@@ -34,6 +34,14 @@ To use a general skill in every project, copy it into `~/.claude/skills/` instea
 | `testing` | Vitest, Testing Library, route tests, RLS tests, Playwright |
 | `utilities` | Pure helper functions |
 
+## Rust skills
+
+For a Cargo workspace in `crates/` beside the TypeScript apps, such as an API being rewritten in Rust.
+
+| Skill | Covers |
+|---|---|
+| `rust-coding-style` | What `rustfmt` and Clippy leave open: blank lines, imports, types, errors, secrets, SQL with SQLx, and where tests go and how they're named |
+
 ## General skills
 
 | Skill | Covers |
