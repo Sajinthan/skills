@@ -30,7 +30,7 @@ sqlx::query(
 This checks most of the first two and should print nothing, except a line of SQL inside a string after one that ends in `;`. It misses a block that starts straight after another's closing `}`, so look for those by eye:
 
 ```bash
-git ls-files 'crates/*.rs' | xargs perl -ne '($in) = /^( *)/; $code = /^\s*[^\s})\]]/; print "$ARGV:$.: $_" if $code && ($ended || $wrapped > length $in) || $one && /^\s+(if|match|for|while|loop|return)\b/; $ended = /^\s+[.)}\]].*;$/; $one = /;$/; $wrapped = $one ? length $in : 0; if (eof) { close ARGV; $ended = $one = $wrapped = 0 }'
+git ls-files --cached --others --exclude-standard 'crates/*.rs' | xargs perl -ne '($in) = /^( *)/; $code = /^\s*[^\s})\]]/; print "$ARGV:$.: $_" if $code && ($ended || $wrapped > length $in) || $one && /^\s+(if|match|for|while|loop|return)\b/; $ended = /^\s+[.)}\]].*;$/; $one = /;$/; $wrapped = $one ? length $in : 0; if (eof) { close ARGV; $ended = $one = $wrapped = 0 }'
 ```
 
 ## Imports and modules
@@ -97,4 +97,4 @@ The version and features of a crate are in the root `Cargo.toml`, under `[worksp
 - [ ] Nothing that holds a secret derives `Debug`, and no error can quote one
 - [ ] No file over 200 lines with its tests still in it, and no file of tests over 400
 - [ ] A test for each behaviour, its name a sentence with `should`
-- [ ] `cargo clippy --all-targets -- -D warnings` and `cargo test` pass
+- [ ] `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace` pass
