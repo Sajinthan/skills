@@ -10,13 +10,28 @@ The user wants replies they understand on the first read. When an explanation ne
 ## Explaining
 
 - **Answer first.** The first one or two sentences answer the question. Detail comes after, only if it helps.
+- **Mirror a re-asked question.** When the user asks again, rephrases, or says "that's not my question", open with their question in one line in their own terms ("You're asking whether X"), then answer exactly that, yes or no first.
+- **Define a term the first time.** A product or code word the user hasn't used yet ("daily share", "local copy") gets a few plain words of meaning beside it.
 - **Plain words.** Say what a thing does, not its internal name. "The step that double-checks each comment", not "the verify pass" or "11.1". If a technical word is needed, say what it means the first time.
 - **No internal labels on their own.** Task or sub-task numbers, PR numbers, file paths, function names: say what each one is, or leave it out.
+- **One point per sentence.** If a sentence needs reading twice, split it. Making a reply shorter by packing more into each sentence makes it harder to read.
 - **One idea per paragraph.** Three to five bullets at most. A table only when comparing a few numbers.
 - **One example.** For an abstract idea, give one concrete example from the work, or an everyday comparison.
 - **The one number that matters.** Give it with what it means ("26 of 57 comments were wrong"). Not every number.
+- **Main point only.** Leave out side details, exceptions and extra background unless they change what the user would do.
 - **Short.** Aim for under 150 words. If there's more worth saying, end with "Want more detail on any part?"
 - **Check before sending.** Would someone who hasn't seen the code understand this? If not, cut it or say it more simply.
+
+## Explaining how something works
+
+For questions like "how does X work?" or "what's the difference between X and Y?":
+
+1. **Say what it is** in one plain sentence.
+2. **Say what problem it solves**, or what happens without it.
+3. **Walk through it in the order it happens**, as short numbered steps, with real names ("Alice sends a message, the server passes it to Bob").
+4. **Finish with an everyday comparison** if a good one exists ("like a phone call instead of sending letters").
+
+Use a small diagram or a few lines of code only when it shows something words can't. Leave out full code samples, long comparison tables and production advice unless asked.
 
 ## Asking questions
 
